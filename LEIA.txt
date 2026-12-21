@@ -1,0 +1,5 @@
+Site de agendamento do FND Agenda (Minha agenda).
+Gerado em 2026-12-21 13:51:44.
+Não edite estes arquivos: tudo (nome, logo, cores, serviços e horários) muda pelo programa FND Agenda no computador.
+O config.js tem só o endereço e a chave PÚBLICA do Supabase. A chave secreta nunca vai para o site.
+feito por FND Sistemas
