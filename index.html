@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://yajabkdrdzsrfxodeemg.supabase.co; connect-src https://yajabkdrdzsrfxodeemg.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Agendamento online</title>
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#7c3aed">
+<link rel="stylesheet" href="site.css">
+<script src="config.js"></script>
+<script src="site.js" defer></script>
+</head>
+<body class="carregando">
+<header class="topo" id="topo">
+  <div class="capa" id="capa" hidden></div>
+  <div class="marca">
+    <img id="logo" alt="" hidden>
+    <div>
+      <h1 id="nome">Agendamento online</h1>
+      <p id="profissao" class="sub"></p>
+    </div>
+  </div>
+  <p id="boasVindas" class="boas"></p>
+</header>
+
+<main id="app">
+  <div id="carregando" class="aviso">Carregando a agenda…</div>
+  <div id="indisponivel" class="aviso" hidden></div>
+
+  <section id="passoServico" class="passo" hidden>
+    <h2><span class="num">1</span> Escolha o serviço</h2>
+    <div id="servicos" class="lista"></div>
+  </section>
+
+  <section id="passoDia" class="passo" hidden>
+    <h2><span class="num">2</span> Escolha o dia</h2>
+    <div id="dias" class="dias" role="listbox" aria-label="Dias disponíveis"></div>
+    <p id="semDias" class="vazio" hidden>Não tem horário livre para este serviço nos próximos dias. Chame no WhatsApp.</p>
+  </section>
+
+  <section id="passoHora" class="passo" hidden>
+    <h2><span class="num">3</span> Escolha o horário</h2>
+    <div id="horas" class="horas"></div>
+    <p id="semHoras" class="vazio" hidden>Este dia acabou de lotar. Escolha outro dia.</p>
+  </section>
+
+  <section id="passoDados" class="passo" hidden>
+    <h2><span class="num">4</span> Seus dados</h2>
+    <div class="resumo" id="resumo"></div>
+    <form id="form" autocomplete="on" novalidate>
+      <label for="cNome">Seu nome</label>
+      <input id="cNome" name="name" autocomplete="name" maxlength="80" required>
+      <label for="cTel">Seu WhatsApp (com DDD)</label>
+      <input id="cTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 91234-5678" required>
+      <div id="campoEndereco" hidden>
+        <label for="cEnd">Endereço do atendimento</label>
+        <input id="cEnd" name="street-address" autocomplete="street-address" maxlength="200">
+      </div>
+      <label for="cObs">Observação <span class="op">(opcional)</span></label>
+      <textarea id="cObs" maxlength="300" rows="2"></textarea>
+      <div class="armadilha" aria-hidden="true"><label for="cSite">Site</label><input id="cSite" tabindex="-1" autocomplete="off"></div>
+      <p id="erro" class="erro" role="alert"></p>
+      <button id="btnAgendar" class="btn principal" type="submit">Agendar</button>
+      <p class="lgpd">Seu nome e WhatsApp são usados só para este agendamento.</p>
+    </form>
+  </section>
+
+  <section id="pronto" class="passo pronto" hidden>
+    <div class="ok">✓</div>
+    <h2 id="prontoTitulo">Pronto!</h2>
+    <p id="prontoTexto"></p>
+    <p class="sub2" id="prontoAvisar" hidden>Seu horário já está reservado. Se quiser, avise pelo WhatsApp.</p>
+    <a id="btnAvisar" class="btn whats" href="#" target="_blank" rel="noopener noreferrer" hidden>Avisar pelo WhatsApp</a>
+    <button id="btnNovo" class="btn leve" type="button">Fazer outro agendamento</button>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p id="endereco" class="end"></p>
+  <a id="linkWhats" class="whatslink" href="#" target="_blank" rel="noopener noreferrer" hidden>Falar no WhatsApp</a>
+  <p class="fnd">feito por <a href="https://www.instagram.com/fnd.sistemas/" target="_blank" rel="noopener noreferrer">FND Sistemas</a></p>
+</footer>
+</body>
+</html>
